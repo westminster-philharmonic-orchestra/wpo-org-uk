@@ -37,8 +37,8 @@ The `supporting/` directory is a local working area for admin documents (AGM min
 Within `docs/`:
 
 - `index.html` — home page; includes upcoming concerts listing
-- `support/index.html` — supporting the orchestra (`support.html` is a redirect stub for old links)
-- `support/membership.html` — membership form (posts to Formspree)
+- `support/index.html` — supporting the orchestra (easyfundraising, Friends, sponsorship)
+- `support/registration.html`, `support/registration-thanks.html` — registration and Gift Aid form for players and supporters (posts to Formspree)
 - `contact.html` — contacting the orchestra
 - `concerts/YYYY-MM-DD/` — one subdirectory per concert; the detail page (if present) is named `concert-YYYY-MM-DD.html`; assets (flyers, programme notes) live alongside it. Some directories contain only flyer images with no HTML page — that is valid. A detail page can also exist before flyer/programme-notes assets are ready — omit the `concert-hero-flyer` image and the programme notes link until they're supplied, rather than inventing placeholders.
 - `css/style.css` — single stylesheet
@@ -55,14 +55,13 @@ Within `docs/`:
 - `about/previous-seasons.html` — archive of past concert seasons
 
 `players/` — player and member resources:
-- `players/index.html` — join the orchestra, rehearsal info
-- `players/members.html` — member resources, including links to AGM documents (from `assets/agm/YYYY/`)
-- `players/membership-join.html`, `players/membership-thanks.html` — membership sign-up flow
+- `players/index.html` — joining, rehearsal info, dress code, subscriptions, and AGM documents (`#agm`, linking to `assets/agm/YYYY/`)
+- `players/players-apply.html`, `players/players-apply-thanks.html` — application form for prospective players (posts to Formspree)
 - `players/schedule-YYYY-YYYY.html` / `players/schedule-YYYY-YYYY.ics` — per-season rehearsal schedule and iCal feed
 
 ## Sub-navigation
 
-Each section (`about/`, `players/`) has a sub-nav bar that appears on every page within that section. When adding a new page to a section:
+Each section (`about/`, `players/`) has a sub-nav bar that appears on every page within that section. The section's `index.html` is reached from the main nav and is not listed in its own sub-nav; nor are form thank-you pages, though they carry the sub-nav. When adding a new page to a section:
 
 - Add a `<li><a href="new-page.html">Title</a></li>` to the sub-nav on every existing page in that section
 - On the new page itself, use `<li><span aria-current="page">Title</span></li>` instead of a link
@@ -74,6 +73,9 @@ Each section (`about/`, `players/`) has a sub-nav bar that appears on every page
 - JavaScript: dependency-free, minimal, progressive enhancement only
 - CSS: plain, no preprocessors; single `style.css`
 - Support both desktop and mobile browsers
+- Every page has exactly one `<h1>`; where it shouldn't be visible (the home page), use `class="visually-hidden"`
+- Links to other sites, and links that open flyers or PDFs, use `target="_blank" rel="noopener noreferrer"`
+- Forms post to Formspree: use Formspree's hidden field names (`_subject`, `_next` for the thank-you redirect), not those of other form services
 - New concert pages go in `concerts/YYYY-MM-DD/` following the existing subdirectory pattern
 - Ticket sales are external (e.g. wegottickets.com); link to them with plain text links (e.g. "Book tickets") near the venue/date details — on the home page's Next Concert overlay (`.concert-overlay-tickets`) and on concert detail pages — rather than building a styled button component
-- Once a flyer image exists for a concert, add a thumbnail link to it in the relevant schedule table (home page season table, `about/previous-seasons.html`): an extra `<td>` per row containing `<a href="...concert-flyer-YYYY-MM-DD.jpg" target="_blank"><img src="...-preview.jpg" alt="Concert flyer, D Month YYYY" height="60"></a>`, even though the `<thead>` only lists Date/Programme/Venue. Rows without a flyer yet simply omit the cell.
+- Once a flyer image exists for a concert, add a thumbnail link to it in the relevant schedule table (home page season table, `about/previous-seasons.html`): an extra `<td>` per row containing `<a href="...concert-flyer-YYYY-MM-DD.jpg" target="_blank" rel="noopener noreferrer"><img src="...-preview.jpg" alt="Concert flyer, D Month YYYY" height="60"></a>`, even though the `<thead>` only lists Date/Programme/Venue. Rows without a flyer yet simply omit the cell.
